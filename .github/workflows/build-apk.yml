@@ -31,7 +31,7 @@ jobs:
           java-version: "17"
 
       - name: Configurar Android SDK
-        uses: uses: android-actions/setup-android@v4
+        uses: android-actions/setup-android@v4
 
       - name: Aceitar licencas Android
         run: yes | sdkmanager --licenses
