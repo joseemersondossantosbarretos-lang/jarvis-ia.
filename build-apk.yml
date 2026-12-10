@@ -1,45 +1,27 @@
-name: Gerar APK do JARVIS AI
 
-on:
-  workflow_dispatch:
-  push:
-    branches: [main]
+plugins {
+    id("com.android.application")
+    id("org.jetbrains.kotlin.android")
+}
 
-permissions:
-  contents: read
+android {
+    namespace = "com.jarvisai.app"
+    compileSdk = 35
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Baixar o código
-        uses: actions/checkout@v4
+    defaultConfig {
+        applicationId = "com.jarvisai.app"
+        minSdk = 23
+        targetSdk = 35
+        versionCode = 1
+        versionName = "1.0"
+    }
 
-      - name: Configurar Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
 
-      - name: Configurar Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Instalar plataforma Android 35
-        run: |
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
-
-      - name: Instalar Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.9'
-
-      - name: Compilar APK
-        run: gradle assembleDebug
-
-      - name: Disponibilizar APK para baixar
-        uses: actions/upload-artifact@v4
-        with:
-          name: JARVIS-AI-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
-          retention-days: 7
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+}
