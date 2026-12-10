@@ -1,0 +1,40 @@
+JARVIS AI PARA ANDROID — PROJETO APK
+
+ATENÇÃO: este ZIP contém o PROJETO-FONTE Android, não um APK já compilado.
+Este ambiente não possui Android SDK nem Gradle, então não consigo gerar um APK assinado/instalável diretamente aqui.
+
+O aplicativo Android conversa com o backend FastAPI que acompanha o projeto anterior:
+- O servidor precisa estar publicado em um endereço HTTPS.
+- A chave OpenAI fica somente no servidor, nunca no APK.
+- No primeiro uso, cole no campo superior o endereço HTTPS do seu servidor e toque em SALVAR.
+- A voz usa o reconhecimento de fala do Android e o Text-to-Speech instalado. A seleção de voz masculina depende das vozes disponíveis no aparelho; o app pede português do Brasil, mas não pode garantir gênero.
+
+COMO GERAR O APK (usando computador):
+1. Instale Android Studio: https://developer.android.com/studio
+2. Extraia este ZIP.
+3. No Android Studio, escolha Open > selecione a pasta JARVIS_AI_Android.
+4. Aguarde a sincronização do Gradle e instale o Android SDK 35 quando solicitado.
+5. Use Build > Build Bundle(s) / APK(s) > Build APK(s).
+6. O APK de teste normalmente ficará em app/build/outputs/apk/debug/app-debug.apk.
+7. Transfira esse APK para o Android, abra-o e permita a instalação pelo navegador/gerenciador de arquivos quando o Android solicitar.
+
+PARA FUNCIONAR COM IA:
+1. Publique o backend Python do projeto JARVIS_AI (pasta do ZIP anterior) em um serviço HTTPS, como Render.
+2. Configure OPENAI_API_KEY como variável secreta no servidor.
+3. Configure OPENAI_MODEL com um modelo disponível na sua conta API.
+4. Abra o app e informe o endereço HTTPS do backend.
+
+SEGURANÇA:
+- Não compartilhe sua chave secreta da OpenAI.
+- Não coloque a chave no código Android, GitHub ou mensagens.
+- O uso da API pode gerar cobrança separada.
+
+COMPILAR PELO CELULAR COM GITHUB ACTIONS (sem Android Studio):
+1. Crie um repositório no GitHub. Para facilitar, pode ser público; lembre que o código-fonte ficará visível para todos. Não coloque senhas ou chaves nele.
+2. Extraia este ZIP no celular e envie TODO o conteúdo da pasta para a raiz do repositório, incluindo a pasta oculta .github/workflows.
+3. No GitHub, abra a aba Actions do repositório e habilite workflows se o GitHub solicitar.
+4. Escolha o workflow "Gerar APK do JARVIS AI" e toque em Run workflow.
+5. Aguarde o resultado ficar verde. Abra a execução e baixe o artefato "JARVIS-AI-APK".
+6. Extraia o arquivo baixado; dentro estará app-debug.apk. Toque nele para instalar e autorize a instalação pelo navegador/gerenciador de arquivos, se o Android pedir.
+
+Observação: GitHub Actions executa a compilação em servidores na nuvem. Builds em repositórios públicos usam runners padrão sem cobrança de minutos conforme a documentação atual do GitHub. Verifique sempre as configurações da sua conta.
