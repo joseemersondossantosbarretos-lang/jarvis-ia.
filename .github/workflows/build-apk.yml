@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - "JARVIS_AI_para_GitHub_upload_simples.zip"
+      - "JARVIS_AI_para_GitHub_upload_simples-1.zip"
       - ".github/workflows/build-apk.yml"
 permissions:
   contents: read
@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Extrair projeto
         run: |
-          unzip -q JARVIS_AI_para_GitHub_upload_simples.zip
+          unzip -q JARVIS_AI_para_GitHub_upload_simples-1.zip
           cp -R JARVIS_AI_Android/. .
       - uses: actions/setup-java@v4
         with:
