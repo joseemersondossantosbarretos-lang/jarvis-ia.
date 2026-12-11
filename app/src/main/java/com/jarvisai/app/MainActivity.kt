@@ -12,6 +12,7 @@ import java.util.concurrent.Executors
 class MainActivity : Activity() {
 
     private val executor = Executors.newSingleThreadExecutor()
+
     private val serverUrl =
         "https://jarvis-ai-backend-60g9.onrender.com/api/chat"
 
@@ -41,6 +42,7 @@ class MainActivity : Activity() {
         layout.addView(messages)
         layout.addView(input)
         layout.addView(send)
+
         setContentView(layout)
 
         send.setOnClickListener {
@@ -50,6 +52,7 @@ class MainActivity : Activity() {
 
             input.text.clear()
             send.isEnabled = false
+
             messages.append("\n\nVocê: $question\nJARVIS: Pensando...")
 
             executor.execute {
@@ -61,6 +64,7 @@ class MainActivity : Activity() {
                     connection.connectTimeout = 30000
                     connection.readTimeout = 30000
                     connection.doOutput = true
+
                     connection.setRequestProperty(
                         "Content-Type", "application/json"
                     )
@@ -88,15 +92,8 @@ class MainActivity : Activity() {
 
                     connection.disconnect()
 
-                    
-val answer = "HTTP $responseCode\nResposta do servidor:\n$result"
-                    {
-                        JSONObject(result).optString(
-                            "response", "Resposta não encontrada."
-                        )
-                    } else {
-                        "Erro HTTP $responseCode: $result"
-                    }
+                    val answer =
+                        "HTTP $responseCode\nResposta do servidor:\n$result"
 
                     runOnUiThread {
                         messages.append("\n$answer")
@@ -105,9 +102,7 @@ val answer = "HTTP $responseCode\nResposta do servidor:\n$result"
 
                 } catch (e: Exception) {
                     runOnUiThread {
-                        messages.append(
-                            "\nErro de conexão: ${e.message}"
-                        )
+                        messages.append("\nErro: ${e.message}")
                         send.isEnabled = true
                     }
                 }
