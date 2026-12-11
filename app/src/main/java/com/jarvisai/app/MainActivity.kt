@@ -1,20 +1,23 @@
-package com.jarvisai.app
 
-import android.app.Activity
-import android.os.Bundle
-import android.webkit.WebView
-import android.webkit.WebViewClient
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-class MainActivity : Activity() {
+    <uses-permission android:name="android.permission.INTERNET" />
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
+    <application
+        android:label="JARVIS AI"
+        android:theme="@android:style/Theme.Material.NoActionBar"
+        android:usesCleartextTraffic="false">
 
-        val webView = WebView(this)
-        webView.webViewClient = WebViewClient()
-        webView.settings.javaScriptEnabled = true
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
 
-        setContentView(webView)
-        webView.loadUrl("https://www.google.com")
-    }
-}
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+        </activity>
+    </application>
+</manifest>
+    
