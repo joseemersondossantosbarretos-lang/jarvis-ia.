@@ -88,7 +88,9 @@ class MainActivity : Activity() {
 
                     connection.disconnect()
 
-                    val answer = if (responseCode in 200..299) {
+                    
+val answer = "HTTP $responseCode\nResposta do servidor:\n$result"
+                    {
                         JSONObject(result).optString(
                             "response", "Resposta não encontrada."
                         )
